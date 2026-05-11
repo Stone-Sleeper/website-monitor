@@ -1,0 +1,38 @@
+[project]
+name = "website-monitor"
+version = "1.0.0"
+description = "Monitor websites for changes and get notified"
+requires-python = ">=3.10"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.30.0",
+    "httpx>=0.27.0",
+    "apscheduler>=3.10.0",
+    "jinja2>=3.1.0",
+    "python-multipart>=0.0.9",
+    "beautifulsoup4>=4.12.0",
+    "lxml>=5.0.0",
+    "aiosqlite>=0.20.0",
+    "pydantic>=2.0.0",
+    "pydantic-settings>=2.0.0",
+    "diff-match-patch>=20230430",
+]
+
+[project.optional-dependencies]
+dev = [
+    "ruff>=0.5.0",
+]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"

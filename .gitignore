@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.pyo
+.env
+*.db
+*.db-journal
+.venv/
+dist/
+*.egg-info/
+.ruff_cache/
