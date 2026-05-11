@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Website Monitor</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h1><span class="icon">&#x1F50D;</span> <span>WebMonitor</span></h1>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-item active" data-page="dashboard" onclick="showPage('dashboard')">
+          <span class="icon">&#x1F4CA;</span>
+          <span>Dashboard</span>
+        </div>
+        <div class="nav-item" data-page="notifications" onclick="showPage('notifications')">
+          <span class="icon">&#x1F514;</span>
+          <span>Notifications</span>
+          <span class="badge" id="notif-badge" style="display:none">0</span>
+        </div>
+        <div class="nav-item" data-page="settings" onclick="showPage('settings')">
+          <span class="icon">&#x2699;</span>
+          <span>Settings</span>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Dashboard Page -->
+      <section id="page-dashboard" class="page">
+        <div class="page-header">
+          <h2>Monitored Sites</h2>
+          <button class="btn btn-primary" onclick="openAddModal()">
+            <span>+</span> Add Site
+          </button>
+        </div>
+        <div id="sites-container" class="sites-grid"></div>
+      </section>
+
+      <!-- Notifications Page -->
+      <section id="page-notifications" class="page" style="display:none">
+        <div class="page-header">
+          <h2>Notifications</h2>
+          <button class="btn btn-secondary" onclick="markAllRead()">Mark All Read</button>
+        </div>
+        <div id="notifications-container" class="notification-list"></div>
+      </section>
+
+      <!-- Settings Page -->
+      <section id="page-settings" class="page" style="display:none">
+        <div class="page-header">
+          <h2>Settings</h2>
+        </div>
+        <div class="card settings-section">
+          <h3>Email Notifications</h3>
+          <div class="toggle-group">
+            <label>Enable email notifications</label>
+            <label class="toggle">
+              <input type="checkbox" id="email-enabled" onchange="saveSettings()">
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+          <div class="form-group">
+            <label>SMTP Host</label>
+            <input type="text" id="smtp-host" placeholder="smtp.gmail.com">
+          </div>
+          <div class="form-group">
+            <label>SMTP Port</label>
+            <input type="number" id="smtp-port" value="587">
+          </div>
+          <div class="form-group">
+            <label>SMTP Username</label>
+            <input type="text" id="smtp-user" placeholder="your@email.com">
+          </div>
+          <div class="form-group">
+            <label>SMTP Password</label>
+            <input type="password" id="smtp-password" placeholder="App password">
+          </div>
+          <div class="form-group">
+            <label>From Email</label>
+            <input type="email" id="smtp-from" placeholder="your@email.com">
+          </div>
+          <div class="form-group">
+            <label>Notify Email</label>
+            <input type="email" id="notify-email" placeholder="notify@email.com">
+          </div>
+          <div class="form-actions">
+            <button class="btn btn-primary" onclick="saveSettings()">Save Settings</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Site History Page -->
+      <section id="page-history" class="page" style="display:none">
+        <div class="page-header">
+          <h2 id="history-title">Check History</h2>
+          <button class="btn btn-secondary" onclick="showPage('dashboard')">&#x2190; Back</button>
+        </div>
+        <div id="history-container"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Add Site Modal -->
+  <div class="modal-overlay" id="add-modal">
+    <div class="modal">
+      <h3>Add Website to Monitor</h3>
+      <div class="form-group">
+        <label>Site Name</label>
+        <input type="text" id="site-name" placeholder="My Website">
+      </div>
+      <div class="form-group">
+        <label>URL</label>
+        <input type="url" id="site-url" placeholder="https://example.com">
+      </div>
+      <div class="form-group">
+        <label>Check Interval</label>
+        <select id="site-interval">
+          <option value="60">Every 1 minute</option>
+          <option value="300" selected>Every 5 minutes</option>
+          <option value="600">Every 10 minutes</option>
+          <option value="1800">Every 30 minutes</option>
+          <option value="3600">Every 1 hour</option>
+          <option value="21600">Every 6 hours</option>
+          <option value="86400">Every 24 hours</option>
+        </select>
+      </div>
+      <div class="form-actions">
+        <button class="btn btn-secondary" onclick="closeAddModal()">Cancel</button>
+        <button class="btn btn-primary" id="add-site-btn" onclick="addSite()">Add Site</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
